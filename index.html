@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Mapa do Campus | UniLaSalle Lucas do Rio Verde</title>
+<meta name="description" content="Explore o campus UniLaSalle de Lucas do Rio Verde com seu personagem em um mapa 2D interativo.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="menu" aria-label="Abrir lista de locais">☰</button>
+  <div class="titulo"><h1>Mapa do Campus</h1><p>UniLaSalle · Lucas do Rio Verde (MT)</p></div>
+  <button id="editar" class="sec">Editar personagem</button>
+</header>
+<main>
+  <aside id="lateral">
+    <label for="busca" class="sr">Buscar ambiente</label>
+    <input id="busca" type="search" placeholder="Buscar sala, laboratório, setor...">
+    <div id="filtros" role="group" aria-label="Filtrar por bloco"></div>
+    <p class="ajuda">Toque em um local para definir o destino. Uma seta vai guiar você.</p>
+    <ul id="lista"></ul>
+  </aside>
+  <section id="jogo">
+    <canvas id="tela" aria-label="Mapa 2D do campus. Use as setas ou WASD para andar."></canvas>
+    <canvas id="mini" width="160" height="120" aria-hidden="true"></canvas>
+    <button id="dica-entrar" hidden>Entrar em <b id="dica-nome"></b> <small>(E)</small></button>
+    <div id="direcional" aria-hidden="true">
+      <button data-dir="c" class="c">▲</button>
+      <button data-dir="e" class="e">◀</button>
+      <button data-dir="d" class="d">▶</button>
+      <button data-dir="b" class="b">▼</button>
+    </div>
+    <div id="comandos">Mover: setas ou WASD · Entrar: E</div>
+    <article id="painel" hidden>
+      <button id="fechar" aria-label="Fechar">✕</button>
+      <div id="painel-corpo"></div>
+    </article>
+  </section>
+</main>
+
+<div id="criador" hidden>
+  <form id="form-criador">
+    <h2>Crie seu personagem</h2>
+    <div class="criador-corpo">
+      <canvas id="prev" width="200" height="240"></canvas>
+      <div class="campos">
+        <label>Nome <input id="nome" maxlength="20" placeholder="Seu nome" autocomplete="off"></label>
+        <label>Cabelo
+          <select id="estilo">
+            <option value="curto">Curto</option><option value="longo">Longo</option>
+            <option value="coque">Coque</option><option value="moicano">Moicano</option><option value="careca">Sem cabelo</option>
+          </select>
+        </label>
+        <div class="grupo"><span>Pele</span><div id="sw-pele" class="sws"></div></div>
+        <div class="grupo"><span>Cor do cabelo</span><div id="sw-cabelo" class="sws"></div></div>
+        <div class="grupo"><span>Camisa</span><div id="sw-camisa" class="sws"></div></div>
+        <div class="grupo"><span>Calça</span><div id="sw-calca" class="sws"></div></div>
+      </div>
+    </div>
+    <button type="submit" class="prim">Entrar no campus</button>
+  </form>
+</div>
+
+<script src="dados.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
