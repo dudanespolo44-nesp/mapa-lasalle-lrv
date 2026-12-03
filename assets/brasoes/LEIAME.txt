@@ -1,0 +1,6 @@
+Brasões dos cursos (PNG pequeno, 16x16 ou 24x24 px, fundo transparente).
+O nome do arquivo deve ser igual ao "codigo" do curso em cursos.json (ex.: eng-software.png).
+
+Os arquivos atuais são PLACEHOLDERS originais gerados por tools/gerar-brasoes.ps1.
+Brasões oficiais da instituição podem ser marca registrada: peça autorização antes de usá-los
+e depois apenas substitua os PNGs. Se um arquivo faltar, o jogo mostra um escudo padrão.

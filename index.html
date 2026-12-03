@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -39,30 +39,39 @@
   </section>
 </main>
 
-<div id="criador" hidden>
+<div id="criador" hidden role="dialog" aria-modal="true" aria-labelledby="criador-titulo">
   <form id="form-criador">
-    <h2>Crie seu personagem</h2>
+    <h2 id="criador-titulo">Seu personagem</h2>
     <div class="criador-corpo">
-      <canvas id="prev" width="200" height="240"></canvas>
+      <div class="previa">
+        <canvas id="prev" width="220" height="260" aria-label="Pré-visualização do personagem"></canvas>
+        <div class="girar">
+          <button type="button" id="girar-e" class="chip" aria-label="Girar para a esquerda">◀</button>
+          <span>Girar</span>
+          <button type="button" id="girar-d" class="chip" aria-label="Girar para a direita">▶</button>
+        </div>
+      </div>
       <div class="campos">
         <label>Nome <input id="nome" maxlength="20" placeholder="Seu nome" autocomplete="off"></label>
-        <label>Cabelo
-          <select id="estilo">
-            <option value="curto">Curto</option><option value="longo">Longo</option>
-            <option value="coque">Coque</option><option value="moicano">Moicano</option><option value="careca">Sem cabelo</option>
-          </select>
+        <label>Curso
+          <span class="linha-curso"><canvas id="mini-brasao" width="48" height="48" aria-hidden="true"></canvas><select id="curso"></select></span>
         </label>
-        <div class="grupo"><span>Pele</span><div id="sw-pele" class="sws"></div></div>
-        <div class="grupo"><span>Cor do cabelo</span><div id="sw-cabelo" class="sws"></div></div>
-        <div class="grupo"><span>Camisa</span><div id="sw-camisa" class="sws"></div></div>
-        <div class="grupo"><span>Calça</span><div id="sw-calca" class="sws"></div></div>
+        <div class="abas" role="group" aria-label="Categorias">
+          <button type="button" data-aba="aparencia" class="on">Aparência</button>
+          <button type="button" data-aba="roupas">Roupas</button>
+        </div>
+        <div id="aba-aparencia" class="aba"></div>
+        <div id="aba-roupas" class="aba" hidden></div>
       </div>
     </div>
-    <button type="submit" class="prim">Entrar no campus</button>
+    <div class="acoes">
+      <button type="button" id="cancelar" class="sec2" hidden>Cancelar</button>
+      <button type="submit" id="salvar" class="prim">Entrar no campus</button>
+    </div>
   </form>
 </div>
-
 <script src="dados.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
+

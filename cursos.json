@@ -1,0 +1,12 @@
+[
+  { "codigo": "eng-software", "nome": "Engenharia de Software", "brasao": "assets/brasoes/eng-software.png", "cores": ["#1e3a8a", "#facc15"] },
+  { "codigo": "administracao", "nome": "Administração", "brasao": "assets/brasoes/administracao.png", "cores": ["#7f1d1d", "#f5f5f4"] },
+  { "codigo": "medicina", "nome": "Medicina", "brasao": "assets/brasoes/medicina.png", "cores": ["#0f766e", "#f5f5f4"] },
+  { "codigo": "agronomia", "nome": "Agronomia", "brasao": "assets/brasoes/agronomia.png", "cores": ["#166534", "#facc15"] },
+  { "codigo": "arquitetura", "nome": "Arquitetura e Urbanismo", "brasao": "assets/brasoes/arquitetura.png", "cores": ["#374151", "#f97316"] },
+  { "codigo": "direito", "nome": "Direito", "brasao": "assets/brasoes/direito.png", "cores": ["#4c1d95", "#e5e7eb"] },
+  { "codigo": "enfermagem", "nome": "Enfermagem", "brasao": "assets/brasoes/enfermagem.png", "cores": ["#0e7490", "#f5f5f4"] },
+  { "codigo": "psicologia", "nome": "Psicologia", "brasao": "assets/brasoes/psicologia.png", "cores": ["#9d174d", "#fde68a"] },
+  { "codigo": "eng-civil", "nome": "Engenharia Civil", "brasao": "assets/brasoes/eng-civil.png", "cores": ["#9a3412", "#f5f5f4"] },
+  { "codigo": "contabeis", "nome": "Ciências Contábeis", "brasao": "assets/brasoes/contabeis.png", "cores": ["#1e40af", "#d1fae5"] }
+]
