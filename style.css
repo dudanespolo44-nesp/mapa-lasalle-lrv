@@ -76,3 +76,7 @@ input[type=search], #form-criador input, #form-criador select { width: 100%; pad
   #mini { width: 120px; height: 90px; }
 }
 
+#local-atual { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: #0f172acc; color: #fff; padding: 6px 16px; border-radius: 999px; font-weight: 600; font-size: .9rem; pointer-events: none; white-space: nowrap; }
+#local-atual:empty { display: none; }
+.titulo-lista { font-size: .75rem; font-weight: 700; text-transform: uppercase; color: #6b7280; padding: 10px 8px 4px; letter-spacing: .04em; }
+.nota { color: #6b7280; font-style: italic; }

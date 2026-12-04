@@ -24,14 +24,15 @@
   <section id="jogo">
     <canvas id="tela" aria-label="Mapa 2D do campus. Use as setas ou WASD para andar."></canvas>
     <canvas id="mini" width="160" height="120" aria-hidden="true"></canvas>
-    <button id="dica-entrar" hidden>Entrar em <b id="dica-nome"></b> <small>(E)</small></button>
+    <div id="local-atual" aria-live="polite"></div>
+    <button id="dica-entrar" hidden><span id="dica-acao"></span> <b id="dica-nome"></b> <small>(E)</small></button>
     <div id="direcional" aria-hidden="true">
       <button data-dir="c" class="c">▲</button>
       <button data-dir="e" class="e">◀</button>
       <button data-dir="d" class="d">▶</button>
       <button data-dir="b" class="b">▼</button>
     </div>
-    <div id="comandos">Mover: setas ou WASD · Entrar: E</div>
+    <div id="comandos">Mover: setas ou WASD · Interagir: E</div>
     <article id="painel" hidden>
       <button id="fechar" aria-label="Fechar">✕</button>
       <div id="painel-corpo"></div>
@@ -71,7 +72,10 @@
   </form>
 </div>
 <script src="dados.js"></script>
+<script src="avatar.js"></script>
+<script src="mundo.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
+
 

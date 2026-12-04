@@ -1,5 +1,6 @@
-// Dados baseados no mapa oficial da infraestrutura do UniLaSalle Lucas do Rio Verde.
-// Posições (x, y, w, h) formam um esquema visual 900x600, com o norte para cima.
+// Conteúdo dos locais. A geometria (posição no mapa) fica em mundo.js.
+// cena: "ext" = área externa, "b1" = dentro do Bloco 1.
+// REVISAR: descrições das salas do Bloco 1 e identificação dos prédios foram estimadas a partir da imagem de satélite.
 const CATEGORIAS = {
   b1: { nome: "Bloco 1", cor: "#2e9e4f" },
   b2: { nome: "Bloco 2", cor: "#b89b00" },
@@ -10,63 +11,75 @@ const CATEGORIAS = {
 };
 
 const LOCAIS = [
-  { id: "bloco1", nome: "Bloco 1", cat: "b1", x: 300, y: 190, w: 200, h: 90,
-    desc: "Bloco administrativo e de atendimento ao acadêmico, com biblioteca, reitoria, secretaria e centro de convivência.",
-    andares: [
-      { nome: "Térreo", itens: ["Recepção", "Biblioteca", "Internacionalização/Mobilidade", "Sala Google", "GPSATI / INOVA", "Laboratórios de Informática"] },
-      { nome: "1º piso", itens: [
-        "Reitoria", "Serviço de Atendimento ao Acadêmico (SAA): Secretaria e Tesouraria", "Sala de Reuniões",
-        "Auditório São João Batista de La Salle", "Central de Apoio ao Acadêmico (CAA)", "Núcleo de Assessoria Pedagógica (NAP)",
-        "Núcleo de Pesquisa e Pós-Graduação (NPPG)", "Núcleo de Estágios e Trabalho (NET)", "Serviço de Relacionamento com o Mercado (SRM)",
-        "Pró-Reitoria Administrativa", "Pró-Reitoria Acadêmica", "Recursos Humanos (RH)",
-        "Assessoria de Comunicação e Marketing (ACM) e Ouvidoria Institucional", "Núcleo de Tecnologia da Informação (NTI)",
-        "Infraestrutura, Patrimônio, Compras e Logística", "Coordenações de Cursos de Graduação"] }
-    ] },
-  { id: "bloco2", nome: "Bloco 2", cat: "b2", x: 520, y: 190, w: 200, h: 80,
-    desc: "Laboratórios de ciências e do curso de Agronomia, e o centro de convivência com cantina, copiadora e LaSalle Store.",
-    andares: [
-      { nome: "Térreo", itens: [
-        "Laboratório de Físico-Química", "Laboratório de Bromatologia", "Laboratório de Apoio/Solos", "Laboratório de Microscopia",
-        "Sala de Recepção de Amostras", "Sala Administrativa de Laboratórios", "Laboratório de Anatomia Animal", "Laboratório de Entomologia",
-        "Laboratório de Análise de Sementes", "Sala de Preparo e Processamento de Amostras", "Núcleo de Práticas Jurídicas e Tribunal do Júri"] },
-      { nome: "Centro de Convivência", itens: ["Cantina", "Copiadora", "LaSalle Store"] }
-    ] },
-  { id: "bloco3", nome: "Bloco 3", cat: "b3", x: 60, y: 110, w: 220, h: 90,
-    desc: "Núcleos de extensão e apoio, laboratórios de saúde, salas de aula, rádio e podcast.",
-    andares: [
-      { nome: "Térreo", itens: [
-        "Pastoral Universitária", "Setor de Atividades Comunitárias e Voluntariado (SACV)", "Núcleo de Extensão (NEX)", "Coordenação Polo EAD",
-        "Oratório", "Global Drones", "Rádio Universitária", "Sala de Descompressão (Funcionários)", "Sala de Dança", "Laboratório de Anatomia",
-        "Sala de Apoio", "Sala de Aula", "Sala Altíssia / Núcleo de Arte e Cultura (NAC)",
-        "Serviço Escola de Psicologia (SEP) e Serviço de Apoio Psicopedagógico (SAP)"] },
-      { nome: "1º piso", itens: ["Salas de Aula", "PodCast Papo Grosso"] }
-    ] },
-  { id: "bloco4", nome: "Bloco 4", cat: "b4", x: 420, y: 90, w: 260, h: 70,
-    desc: "Salas de aula, laboratórios de desenho, física, enfermagem, informática e redes, auditório e núcleos de apoio.",
-    andares: [
-      { nome: "Térreo", itens: [
-        "Sala dos Professores", "Auditório Ir. Nelso A. Bordignon", "Arquivo Central", "Laboratório de Desenho Técnico",
-        "Salas de Aula", "Laboratório de Física", "Laboratório de Enfermagem"] },
-      { nome: "1º piso", itens: ["Núcleo de Apoio Fiscal e Contábil (NAF)", "Laboratório de Informática", "Laboratório de Redes GTI", "Salas de Aula"] },
-      { nome: "2º piso", itens: ["Salas de Aula", "Salas de Pós-Graduação"] }
-    ] },
-  { id: "bloco5", nome: "Bloco 5", cat: "b5", x: 740, y: 130, w: 120, h: 80,
-    desc: "Laboratórios das Engenharias e Arquitetura.",
-    andares: [
-      { nome: "Térreo", itens: [
-        "Laboratório de Materiais de Construção", "Laboratório de Concreto", "Laboratório de Maquetaria",
-        "Laboratório de Mecânica dos Solos, Topografia e Geotecnia", "Núcleo de Arquitetura e Engenharia (NAE)"] }
-    ] },
-  { id: "lago", nome: "Lazer / Estar / Lago", cat: "infra", x: 300, y: 115, w: 100, h: 55,
-    desc: "Área de lazer e convivência ao ar livre, ao lado do lago.", andares: [] },
-  { id: "estufa", nome: "Estufa", cat: "infra", x: 740, y: 300, w: 100, h: 60,
-    desc: "Estrutura de apoio às atividades práticas de Agronomia.", andares: [] },
-  { id: "emerg1", nome: "Ponto de Encontro de Emergência 1", cat: "infra", x: 300, y: 295, w: 130, h: 36,
-    desc: "Local de concentração em caso de emergência.", andares: [] },
-  { id: "emerg2", nome: "Ponto de Encontro de Emergência 2", cat: "infra", x: 600, y: 295, w: 130, h: 36,
-    desc: "Local de concentração em caso de emergência.", andares: [] },
-  { id: "estac", nome: "Estacionamento", cat: "infra", x: 120, y: 350, w: 420, h: 200,
-    desc: "Estacionamento para acadêmicos, colaboradores e visitantes. Saída de veículos pelo lado norte-oeste.", andares: [] },
-  { id: "guarita", nome: "Guarita / Acesso Principal", cat: "infra", x: 30, y: 500, w: 100, h: 50,
-    desc: "Acesso principal ao campus.", andares: [] }
+  // ---------- Dentro do Bloco 1 ----------
+  { id: "recepcao", cena: "b1", nome: "Recepção", cat: "b1",
+    desc: "Hall de entrada do Bloco 1. Atendimento inicial, informações e acesso às salas do térreo.",
+    itens: ["Balcão de atendimento", "Sala de espera", "Escada para o 1º piso"] },
+  { id: "biblioteca", cena: "b1", nome: "Biblioteca", cat: "b1",
+    desc: "Acervo físico, mesas de estudo individual e em grupo, computadores para pesquisa e balcão de empréstimo.",
+    itens: ["Acervo", "Mesas de estudo", "Computadores para pesquisa", "Balcão de empréstimo e devolução", "Cantinho de leitura"] },
+  { id: "inova", cena: "b1", nome: "Sala INOVA", cat: "b1",
+    desc: "Espaço de inovação e empreendedorismo para projetos, prototipagem e desenvolvimento de ideias.",
+    itens: ["Bancadas de prototipagem", "Impressora 3D", "Quadro para ideias", "Área de pufes para brainstorming"] },
+  { id: "sicredi", cena: "b1", nome: "Espaço Sicredi", cat: "b1",
+    desc: "Espaço de convivência e coworking em parceria com a Sicredi.",
+    itens: ["Mesa de coworking", "Sofás e pufes", "TV para apresentações", "Área de descanso"] },
+  { id: "naf", cena: "b1", nome: "NAF – Núcleo de Apoio Fiscal e Contábil", cat: "b1",
+    desc: "Atendimento gratuito à comunidade com orientações fiscais e contábeis, feito por acadêmicos com supervisão de professores.",
+    itens: ["Guichês de atendimento", "Sala de espera", "Arquivo"] },
+  { id: "esg", cena: "b1", nome: "Sala ESG", cat: "b1",
+    desc: "Espaço para projetos de sustentabilidade ambiental, responsabilidade social e governança (Environmental, Social and Governance).",
+    itens: ["Mesa de reuniões", "Coleta seletiva", "Jardim interno", "Mural de projetos"] },
+  { id: "escada", cena: "b1", nome: "Escada para o 1º piso", cat: "b1",
+    desc: "O 1º piso ainda não está disponível para exploração.",
+    andares: [{ nome: "1º piso", itens: [
+      "Reitoria", "Serviço de Atendimento ao Acadêmico (SAA): Secretaria e Tesouraria", "Sala de Reuniões",
+      "Auditório São João Batista de La Salle", "Central de Apoio ao Acadêmico (CAA)", "Núcleo de Assessoria Pedagógica (NAP)",
+      "Núcleo de Pesquisa e Pós-Graduação (NPPG)", "Núcleo de Estágios e Trabalho (NET)", "Pró-Reitorias",
+      "Recursos Humanos (RH)", "Comunicação e Marketing (ACM) e Ouvidoria", "Núcleo de Tecnologia da Informação (NTI)",
+      "Coordenações de Cursos de Graduação"] }] },
+
+  // ---------- Área externa ----------
+  { id: "bloco1", cena: "ext", nome: "Bloco 1", cat: "b1",
+    desc: "Prédio principal, de frente para o estacionamento. Entre pela porta principal para explorar o térreo.",
+    andares: [{ nome: "Térreo (explorável)", itens: ["Recepção", "Biblioteca", "Sala INOVA", "Espaço Sicredi", "NAF – Núcleo de Apoio Fiscal e Contábil", "Sala ESG"] }] },
+  { id: "bloco2", cena: "ext", nome: "Bloco 2", cat: "b2",
+    desc: "Laboratórios de ciências e de Agronomia e Núcleo de Práticas Jurídicas.",
+    andares: [{ nome: "Térreo", itens: [
+      "Laboratório de Físico-Química", "Laboratório de Bromatologia", "Laboratório de Apoio/Solos", "Laboratório de Microscopia",
+      "Laboratório de Anatomia Animal", "Laboratório de Entomologia", "Laboratório de Análise de Sementes",
+      "Núcleo de Práticas Jurídicas e Tribunal do Júri"] }] },
+  { id: "bloco3", cena: "ext", nome: "Bloco 3 · UniVet", cat: "b3",
+    desc: "Prédio identificado como UniVet no Google Maps. Núcleos de extensão, laboratórios de saúde e salas de aula.",
+    andares: [{ nome: "Térreo", itens: [
+      "Pastoral Universitária", "Núcleo de Extensão (NEX)", "Coordenação Polo EAD", "Rádio Universitária",
+      "Laboratório de Anatomia", "Núcleo de Arte e Cultura (NAC)", "Serviço Escola de Psicologia (SEP)"] },
+      { nome: "1º piso", itens: ["Salas de Aula", "PodCast Papo Grosso"] }] },
+  { id: "bloco4", cena: "ext", nome: "Bloco 4", cat: "b4",
+    desc: "Maior prédio do campus, com salas de aula, auditório e laboratórios.",
+    andares: [{ nome: "Térreo", itens: ["Sala dos Professores", "Auditório Ir. Nelso A. Bordignon", "Laboratório de Desenho Técnico", "Laboratório de Física", "Laboratório de Enfermagem", "Salas de Aula"] },
+      { nome: "Pisos superiores", itens: ["Laboratório de Informática", "Laboratório de Redes GTI", "Salas de Aula", "Salas de Pós-Graduação"] }] },
+  { id: "bloco5", cena: "ext", nome: "Bloco 5", cat: "b5",
+    desc: "Laboratórios das Engenharias e de Arquitetura.",
+    andares: [{ nome: "Térreo", itens: ["Laboratório de Materiais de Construção", "Laboratório de Concreto", "Laboratório de Maquetaria", "Laboratório de Mecânica dos Solos, Topografia e Geotecnia", "Núcleo de Arquitetura e Engenharia (NAE)"] }] },
+  { id: "convivencia", cena: "ext", nome: "Centro de Convivência", cat: "infra",
+    desc: "Espaço de alimentação e serviços entre os blocos.", itens: ["Cantina", "Copiadora", "LaSalle Store"] },
+  { id: "jardim", cena: "ext", nome: "Jardim e Lago", cat: "infra",
+    desc: "Área verde com caminhos e lago, para descanso e convivência.", itens: ["Caminhos", "Lago", "Bancos"] },
+  { id: "campo", cena: "ext", nome: "Campo Experimental", cat: "infra",
+    desc: "Parcelas de cultivo usadas nas aulas práticas de Agronomia.", itens: [] },
+  { id: "estufa", cena: "ext", nome: "Estufa", cat: "infra",
+    desc: "Estrutura de apoio às atividades práticas de Agronomia.", itens: [] },
+  { id: "infra", cena: "ext", nome: "Infraestrutura", cat: "infra",
+    desc: "Setor de manutenção e infraestrutura do campus.", itens: [] },
+  { id: "estac1", cena: "ext", nome: "Estacionamento lateral", cat: "infra",
+    desc: "Estacionamento ao lado do Bloco 1, ligado ao acesso principal.", itens: [] },
+  { id: "estac2", cena: "ext", nome: "Estacionamento frontal", cat: "infra",
+    desc: "Estacionamento arborizado em frente ao Bloco 1.", itens: [] },
+  { id: "guarita", cena: "ext", nome: "Guarita / Acesso Principal", cat: "infra",
+    desc: "Entrada principal do campus. Siga pela passarela coberta até o Bloco 1.", itens: [] },
+  { id: "emerg1", cena: "ext", nome: "Ponto de Encontro de Emergência 1", cat: "infra",
+    desc: "Local de concentração em caso de emergência.", itens: [] },
+  { id: "emerg2", cena: "ext", nome: "Ponto de Encontro de Emergência 2", cat: "infra",
+    desc: "Local de concentração em caso de emergência.", itens: [] }
 ];
